@@ -33,23 +33,58 @@ It can be used to:
 
 We use [LiteX SoC builder framework](https://github.com/enjoy-digital/litex) to provide a RISC-V soft processor core and integrate with it peripherals like CAN and Ethernet used in automotive world.
 
-## Hardware on this Arty
+---
+
+## Hardware Setup
 
 The host for these pages is a Digilent Arty A7-100T.
 
-| Connector | Role |
+![arty-a7-callout](arty-a7-callout.png)
+
+The yellow numbers in the figure are the callouts below.
+
+| Callout | On the board |
 | --- | --- |
-| J10 | USB power, console and programming |
-| J9 | Onboard Ethernet PHY: Linux TFTP and lab IP |
-| JC (PMOD-C) | [CAN transceiver PMOD](https://github.com/disdi/canpmod) |
-| JB (PMOD-B) | [10BASE-T1S PMOD](https://github.com/disdi/10BaseT1S-PMOD), revision 0.2 |
+| 1 | DONE LED. On when the FPGA configuration has finished. |
+| 2 | J10, shared USB JTAG and UART. USB power, console and programming. |
+| 3 | J9, Ethernet jack. Onboard PHY for Linux TFTP and lab IP. |
+| 4 | MAC address sticker on the Ethernet jack. |
+| 5 | Power jack for an optional external supply. |
+| 6 | Power good LED. |
+| 7 | User LEDs, LD4–LD7. |
+| 8 | RGB LEDs, LD0–LD3. |
+| 9 | Slide switches, SW3–SW0. |
+| 10 | Push buttons, BTN3–BTN0. |
+| 11 | Arduino/chipKIT shield connectors. |
+| 12 | Shield SPI connector. |
+| 13 | JP2, CK_RST jumper. |
+| 14 | JP1, FPGA programming mode. |
+| 15 | RESET button. chipKIT processor reset. |
+| 16 | Pmods JA, JB, JC and JD. |
+| 17 | PROG button. FPGA programming reset. |
+| 18 | SPI flash. |
+| 19 | Artix-7 XC7A100T. |
+| 20 | Micron DDR3. |
+| 21 | Dialog DA9062 power supply. |
 
-The two PMODs and the onboard PHY can sit on the board together. JB is also used by the VexRiscv SWD debug work; run 10BASE-T1S or SWD on that header, one at a time.
+---
 
-Pin maps, termination and mating notes are on [Hardware PMODs](Hardware-PMODs.md). CAN bring-up stays on [CAN communication](Communication-with-CAN-devices.md). Driving a three-phase motor from LiteX PWM, rather than from the ODrive S1, is [Three-phase motor](Three-phase-motor.md). The automotive Ethernet path is on [10BASE-T1S bringup](10BASE-T1S-bringup.md). Putting both buses on one SoC is [Zonal gateway](Zonal-gateway.md).
+### PMOD Usage
 
-The [10BASE-T1S LAN8670 module](https://github.com/disdi/10BaseT1S-PMOD) is designed and routed. LiteEth RMII/PLCA integration and a working 10BASE-T1S link remain open.
+PMOD Pin maps, termination and mating notes are on [Hardware PMODs](Hardware-PMODs.md).
 
-Roadmap notes live in [Open Single Pair Ethernet](https://opensinglepairethernet.com/).
 
-NLnet milestone notes are at [https://saketsinha.de/librecar-demo/](https://saketsinha.de/librecar-demo/).
+ - JA and JD are planned to drive a [Three-phase motor](Three-phase-motor.md) from LiteX PWM.
+
+- JC carries CAN bring-up stays on [CAN communication](Communication-with-CAN-devices.md). 
+
+Milestones notes to reach CAN bringup are at [https://saketsinha.de/librecar-demo/](https://saketsinha.de/librecar-demo/).
+
+- JB is used to run 10BASE-T1S. This is automotive Ethernet path on [10BASE-T1S bringup](10BASE-T1S-bringup.md).
+
+The [10BASE-T1S LAN8670 module](https://github.com/disdi/10BaseT1S-PMOD) is designed and routed. LiteEth RMII/PLCA integration and a working 10BASE-T1S link remain open. Roadmap notes live in [Open Single Pair Ethernet](https://opensinglepairethernet.com/).
+
+Putting both CAN and 10BASE-T1S on one SoC is [Zonal gateway](Zonal-gateway.md).
+
+---
+
